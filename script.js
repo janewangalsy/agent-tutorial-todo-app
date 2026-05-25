@@ -1,10 +1,13 @@
 const todoInput = document.getElementById('todoInput');
 const addBtn = document.getElementById('addBtn');
 const todoList = document.getElementById('todoList');
+const themeToggle = document.getElementById('themeToggle');
 
 let todos = JSON.parse(localStorage.getItem('todos')) || [];
 
-// Display existing todos on page load
+// Load and apply saved theme on page load
+const savedTheme = localStorage.getItem('theme') || 'light';
+applyTheme(savedTheme);
 displayTodos();
 
 // Add todo on button click
@@ -16,6 +19,21 @@ todoInput.addEventListener('keypress', (e) => {
         addTodo();
     }
 });
+
+// Theme toggle handler
+themeToggle.addEventListener('click', toggleTheme);
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    applyTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+}
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeToggle.textContent = theme === 'light' ? '🌙' : '☀️';
+}
 
 function addTodo() {
     const todoText = todoInput.value.trim();

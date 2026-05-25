@@ -4,30 +4,95 @@
     box-sizing: border-box;
 }
 
+:root[data-theme="light"] {
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-primary: white;
+    --bg-secondary: #f8f9fa;
+    --text-primary: #333;
+    --text-secondary: #999;
+    --border-color: #ddd;
+    --input-focus: #667eea;
+    --button-bg: #667eea;
+    --button-hover: #5568d3;
+    --todo-border: #667eea;
+    --todo-completed-bg: #e8f5e9;
+    --todo-completed-border: #4caf50;
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    --bg-primary: #0f3460;
+    --bg-secondary: #16213e;
+    --text-primary: #eaeaea;
+    --text-secondary: #b0b0b0;
+    --border-color: #333;
+    --input-focus: #e94560;
+    --button-bg: #e94560;
+    --button-hover: #d63652;
+    --todo-border: #e94560;
+    --todo-completed-bg: #1a4d2e;
+    --todo-completed-border: #4caf50;
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--bg-gradient);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
+    transition: background 0.3s ease;
 }
 
 .container {
-    background: white;
+    background: var(--bg-primary);
     border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px var(--shadow);
     padding: 30px;
     width: 100%;
     max-width: 400px;
+    transition: background-color 0.3s ease;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
 }
 
 h1 {
-    color: #333;
+    color: var(--text-primary);
     text-align: center;
-    margin-bottom: 30px;
     font-size: 28px;
+    flex: 1;
+}
+
+.theme-toggle {
+    background: none;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+    padding: 0;
+}
+
+.theme-toggle:hover {
+    background-color: var(--bg-secondary);
+    transform: scale(1.1);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
 }
 
 .input-section {
@@ -39,31 +104,33 @@ h1 {
 #todoInput {
     flex: 1;
     padding: 12px 15px;
-    border: 2px solid #ddd;
+    border: 2px solid var(--border-color);
     border-radius: 5px;
     font-size: 16px;
-    transition: border-color 0.3s;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: border-color 0.3s, background-color 0.3s, color 0.3s;
 }
 
 #todoInput:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: var(--input-focus);
 }
 
 #addBtn {
     padding: 12px 25px;
-    background: #667eea;
+    background: var(--button-bg);
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     font-size: 16px;
     font-weight: 600;
-    transition: background 0.3s;
+    transition: background 0.3s, transform 0.2s;
 }
 
 #addBtn:hover {
-    background: #5568d3;
+    background: var(--button-hover);
 }
 
 #addBtn:active {
@@ -79,22 +146,22 @@ h1 {
     justify-content: space-between;
     align-items: center;
     padding: 15px;
-    background: #f8f9fa;
+    background: var(--bg-secondary);
     border-radius: 5px;
     margin-bottom: 10px;
-    border-left: 4px solid #667eea;
+    border-left: 4px solid var(--todo-border);
     animation: slideIn 0.3s ease-out;
     transition: background 0.3s, border-color 0.3s;
 }
 
 .todo-item.completed {
-    background: #e8f5e9;
-    border-left-color: #4caf50;
+    background: var(--todo-completed-bg);
+    border-left-color: var(--todo-completed-border);
 }
 
 .todo-item.completed .todo-text {
     text-decoration: line-through;
-    color: #999;
+    color: var(--text-secondary);
 }
 
 .todo-checkbox {
@@ -102,7 +169,7 @@ h1 {
     height: 20px;
     cursor: pointer;
     margin-right: 12px;
-    accent-color: #667eea;
+    accent-color: var(--button-bg);
 }
 
 @keyframes slideIn {
@@ -117,7 +184,7 @@ h1 {
 }
 
 .todo-text {
-    color: #333;
+    color: var(--text-primary);
     font-size: 16px;
     flex: 1;
 }
@@ -130,7 +197,7 @@ h1 {
     border-radius: 4px;
     cursor: pointer;
     font-size: 14px;
-    transition: background 0.3s;
+    transition: background 0.3s, transform 0.2s;
 }
 
 .delete-btn:hover {
@@ -143,7 +210,7 @@ h1 {
 
 .empty-message {
     text-align: center;
-    color: #999;
+    color: var(--text-secondary);
     padding: 20px;
     font-size: 14px;
 }
